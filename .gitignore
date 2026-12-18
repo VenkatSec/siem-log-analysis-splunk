@@ -1,0 +1,29 @@
+﻿# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Local Splunk data
+splunk/var/
+splunk/etc/users/
+*.log
+*.pcap
+*.pcapng
+
+# Private evidence
+evidence/*
+!evidence/README.md
+screenshots/*
+!screenshots/README.md
+
+# Temporary files
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

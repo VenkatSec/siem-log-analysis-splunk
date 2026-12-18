@@ -1,0 +1,17 @@
+﻿# 1. Count successful and failed logins
+index=* sourcetype=csv event=login
+| stats count by status
+
+# 2. Find repeated failed logins by username and source IP
+index=* sourcetype=csv event=login status=failure
+| stats count as failed_attempts by username source_ip
+| where failed_attempts >= 3
+| sort - failed_attempts
+
+# 3. Find successful logins following repeated failures
+index=* sourcetype=csv event=login
+| eval event_time=strptime(timestamp,"%Y-%m-%d %H:%M:%S")
+| sort 0 username source_ip event_time
+| streamstats count(eval(status="failure")) as prior_failures by username source_ip
+| where status="success" AND prior_failures >= 3
+| table timestamp username source_ip status prior_failures
