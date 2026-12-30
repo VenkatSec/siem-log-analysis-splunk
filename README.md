@@ -1,4 +1,4 @@
-﻿# SIEM Log Analysis with Splunk
+# SIEM Log Analysis with Splunk
 
 ## Project 12/18
 
@@ -31,3 +31,11 @@ Analyze authentication logs, identify suspicious patterns, and develop SIEM dete
 
 ## Security
 No real credentials or private authentication logs are included.
+
+## Data Provenance and Privacy
+
+- The committed dataset is intended for synthetic security-analysis practice.
+- The `192.0.2.0/24` addresses belong to the TEST-NET-1 documentation range and are used as sample addresses.
+- `203.0.113.45` belongs to the TEST-NET-3 documentation range and is not intended to represent a real public host.
+- Do not add real authentication logs, credentials, session tokens, personal information, or production IP details to this repository.
+- Review all sample data and reports before publishing changes.
